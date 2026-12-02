@@ -753,6 +753,13 @@ Remove files for environments you do not deploy.
 
 ## Cloud Deployment
 
+
+Azure has no hosted device-farm deployment in this Blueprint. Where available,
+the Azure Key Vault block is for build-time secret injection only. Azure App
+Service, Functions, and Kubernetes application deployments do not run mobile
+device tests. DigitalOcean device testing, Functions, and API Gateway policies
+are unsupported. Keep the existing AWS Device Farm or GCP Firebase Test Lab selector.
+
 ### Global Fields
 
 Set these in `inputs-global.yaml` to enable deployment from `main-build.yml`:
