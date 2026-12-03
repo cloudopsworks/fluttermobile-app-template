@@ -126,6 +126,19 @@ jobs:
     runs-on: ${{ inputs.runner_set }}
     environment: ${{ inputs.deployment_name }}
     steps:
+      - name: Validate mobile deployment support
+        uses: actions/github-script@v9
+        env:
+          MOBILE_CLOUD: ${{ inputs.cloud }}
+          MOBILE_PLATFORM: ${{ inputs.platform_type }}
+        with:
+          script: |
+            if (['AZURE', 'DIGITALOCEAN'].includes(process.env.MOBILE_CLOUD.toUpperCase())) {
+              core.setFailed(`${process.env.MOBILE_CLOUD} does not support mobile device testing in CloudOps Works. Select AWS Device Farm or GCP Firebase Test Lab.`);
+            } else if (!['android', 'ios'].includes(process.env.MOBILE_PLATFORM)) {
+              core.setFailed(`Unsupported platform_type: ${process.env.MOBILE_PLATFORM}`);
+            }
+
       - name: Checkout w/Blueprint
         uses: cloudopsworks/blueprints/cd/checkout@v5.10
         with:
@@ -134,22 +147,6 @@ jobs:
       - name: Get Pipeline Config
         id: config
         uses: ./bp/ci/config
-
-      - name: Validate mobile deployment support
-        shell: bash
-        env:
-          INPUT_CLOUD: ${{ inputs.cloud }}
-          INPUT_PLATFORM_TYPE: ${{ inputs.platform_type }}
-        run: |
-          set -euo pipefail
-          if [[ "$INPUT_CLOUD" == "AZURE" ]]; then
-            echo "::error::Azure mobile deployment is not supported until cd/deploy/mobile/azure exists in blueprints."
-            exit 1
-          fi
-          if [[ "$INPUT_PLATFORM_TYPE" != "android" && "$INPUT_PLATFORM_TYPE" != "ios" ]]; then
-            echo "::error::Unsupported platform_type: $INPUT_PLATFORM_TYPE"
-            exit 1
-          fi
 
       - name: Deploy AWS
         if: ${{ inputs.cloud == 'AWS' }}

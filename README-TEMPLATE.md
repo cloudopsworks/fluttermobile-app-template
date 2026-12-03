@@ -753,6 +753,11 @@ Remove files for environments you do not deploy.
 
 ## Cloud Deployment
 
+**Azure and DigitalOcean are not supported for mobile device testing.** CloudOps
+Works runs device tests on AWS Device Farm or GCP Firebase Test Lab. This does
+not affect local tests, signing, or binary publication. Keep `disable_deploy: true`
+in environments that only build the binary. Mobile pull-request previews remain unsupported.
+
 ### Global Fields
 
 Set these in `inputs-global.yaml` to enable deployment from `main-build.yml`:
