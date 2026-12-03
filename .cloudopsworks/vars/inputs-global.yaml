@@ -126,6 +126,7 @@ flutter:
 #    project_id: PREVIEW_PROJECT_ID
 #
 ## CD pipeline configuration uncomment and configure accordingly to enable
+# For device testing use AWS Device Farm or GCP Firebase Test Lab; Azure and DigitalOcean are unsupported.
 # Target Cloud
 cloud: aws # Use gcp instead for Firebase Test Lab.
 # Set cloud_type when enabling deployment: device-farm for AWS, firebase-test-lab for GCP.
