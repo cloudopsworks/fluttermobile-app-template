@@ -1,3 +1,14 @@
+<!--
+##
+# (c) 2021-2026
+#     Cloud Ops Works LLC - https://cloudops.works/
+#     Find us on:
+#       GitHub: https://github.com/cloudopsworks
+#       WebSite: https://cloudops.works
+#     Distributed Under Apache v2.0 License
+#
+-->
+
 # Flutter Mobile App Template — Usage Guide
 
 ## Agent command policy
@@ -789,7 +800,14 @@ Artifact types sent to Device Farm:
 
 ### GCP Firebase Test Lab
 
-GCP deployments use the GitHub Actions secret `DEPLOY_GCP_CREDENTIALS`.
+Set the GitHub Actions secret `DEPLOY_GCP_CREDENTIALS` for the GCP deploy,
+environment destroy, and unlock workflows. They pass it as `gcp_credentials`,
+the reusable workflow or Blueprint action interface. `GOOGLE_CREDENTIALS` is a
+provider environment variable in Blueprint's infrastructure steps, not a
+separate GitHub secret.
+
+The PR-close workflow uses `PREVIEW_GCP_CREDENTIALS` for GCP preview teardown
+when a preview is configured; keep this separate from deployment credentials.
 
 **Required:**
 
