@@ -67,7 +67,11 @@ jobs:
     name: Destroy Preview Environment
     needs:
       - preload
-    if: ${{ false }} # Mobile preview cleanup disabled until a mobile-specific preview model exists
+    if: | # Mobile preview cleanup disabled until a mobile-specific preview model exists
+      false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.repo.full_name == github.repository &&
+      (startsWith(github.head_ref, 'feature/') || startsWith(github.head_ref, 'hotfix/'))
     runs-on: ${{ needs.preload.outputs.runner_set }}
     steps:
       - name: Checkout w/Blueprint
